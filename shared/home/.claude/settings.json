@@ -51,6 +51,10 @@
       "autoCompactWindow": 400000
     }
   },
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline-command.sh"
+  },
   "theme": "dark-ansi",
   "preferredNotifChannel": "auto",
   "agentPushNotifEnabled": true,
