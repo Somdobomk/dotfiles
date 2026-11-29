@@ -1,0 +1,3 @@
+# herdr-core settings (the terminals behind the Herdr app).
+# New terminals start Nushell, matching WezTerm, instead of the login shell (zsh).
+shell = ["nu"]
