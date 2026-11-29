@@ -12,8 +12,16 @@
 	"autosave": { "after_delay": { "milliseconds": 1000 } },
 
 	// ── Appearance ──────────────────────────────────────────
-	"theme": "Gruvbox Dark Hard",
-	"icon_theme": "Colored Zed Icons Theme Dark",
+	"theme": {
+  "mode": "dark",
+  "light": "One Light",
+  "dark": "Gruvbox Dark Hard"
+ },
+	"icon_theme": {
+  "mode": "light",
+  "light": "Colored Zed Icons Theme Dark",
+  "dark": "Colored Zed Icons Theme Dark"
+ },
 	"theme_overrides": {
 		// Gruvbox Dark Hard, matching the other apps
 		"Gruvbox Dark Hard": {
@@ -52,7 +60,7 @@
 	"cursor_shape": "block",
 	"current_line_highlight": "none",
 	"selection_highlight": false,
-	"show_whitespaces": "none",
+	// "show_whitespaces": "none",
 	"tab_size": 4,
 	"hard_tabs": true,
 	"format_on_save": "on",
@@ -62,16 +70,16 @@
 	"horizontal_scroll_margin": 1,
 	"vertical_scroll_margin": 1,
 	"scrollbar": { "show": "never" },
-	"indent_guides": { "enabled": false },
+	// "indent_guides": { "enabled": false },
 	"gutter": {
 		"min_line_number_digits": 0,
 		"folds": false,
 		"runnables": false,
 	},
-	"centered_layout": {
-		"left_padding": 0.15,
-		"right_padding": 0.15,
-	},
+	// "centered_layout": {
+	// "left_padding": 0.15,
+	// "right_padding": 0.15,
+	// },
 
 	// ── Completions, hovers, LSP ────────────────────────────
 	"show_completions_on_input": true,
@@ -81,37 +89,37 @@
 	"lsp_document_colors": "none",
 
 	// ── Layout: bars, tabs, panels ──────────────────────────
-	"title_bar": {
-		"show_onboarding_banner": false,
-		"show_project_items": false,
-		"show_branch_name": false,
-		"show_user_menu": false,
-	},
-	"toolbar": {
-		"breadcrumbs": false,
-		"quick_actions": false,
-		"selections_menu": false,
-	},
-	"tab_bar": { "show": false },
+	// "title_bar": {
+	// "show_onboarding_banner": false,
+	// "show_project_items": false,
+	// "show_branch_name": false,
+	// "show_user_menu": false,
+	// },
+	// "toolbar": {
+	// "breadcrumbs": false,
+	// 	"quick_actions": false,
+	// 	"selections_menu": false,
+	// },
+	// "tab_bar": { "show": false },
 	"tabs": { "file_icons": true },
-	"status_bar": { "experimental.show": false },
-	"file_finder": { "modal_max_width": "large" },
+	// "status_bar": { "experimental.show": false },
+	// "file_finder": { "modal_max_width": "large" },
 	"project_panel": {
 		"dock": "right",
 		"default_width": 400,
-		"entry_spacing": "standard",
-		"hide_root": true,
+		// "entry_spacing": "standard",
+		// "hide_root": true,
 		"auto_fold_dirs": false,
-		"starts_open": false,
-		"git_status": false,
-		"sticky_scroll": false,
+		// "starts_open": false,
+		// "git_status": false,
+		// "sticky_scroll": false,
 		"scrollbar": { "show": "never" },
 		"indent_guides": { "show": "never" },
 	},
-	"outline_panel": {
-		"default_width": 300,
-		"indent_guides": { "show": "never" },
-	},
+	// "outline_panel": {
+	// "default_width": 300,
+	// "indent_guides": { "show": "never" },
+	// },
 
 	// ── Git ─────────────────────────────────────────────────
 	"git": {
@@ -123,7 +131,7 @@
 	"agent": {
 		"dock": "left",
 		"enable_feedback": false,
-		"threads_sidebar": { "position": "right" },
+		// "threads_sidebar": { "position": "right" },
 		"favorite_models": [],
 		"model_parameters": [],
 	},

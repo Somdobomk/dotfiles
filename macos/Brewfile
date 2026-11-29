@@ -29,6 +29,7 @@ tap "xoshbin/asyar"
 # Apps
 cask "asyar"
 cask "claude-code"
+cask "herdr-app"
 cask "wezterm"
 cask "zed"
 cask "zen"
