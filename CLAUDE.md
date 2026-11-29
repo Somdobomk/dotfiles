@@ -5,7 +5,7 @@ This repo is used on a Mac and a Windows PC, each with its own Claude Code agent
 ## Start of every session
 
 1. `git pull --rebase` in this repo and in the vault, which is cloned next to it: `~/GitHub/second-brain` on macOS, `F:\GitHub\second-brain` on Windows.
-2. Read the newest handoff note, linked as "Latest" at the top of `projects/dotfiles.md` in the vault.
+2. Read the newest handoff note, linked as "Latest" at the top of `projects/dotfiles/dotfiles.md` in the vault.
 3. Compare it with this computer: what changed on the other one, and whether it needs applying here (re-linking, reloading, installing a tool, copying a Zen file, and so on).
 
 ## Then
