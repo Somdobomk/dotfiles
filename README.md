@@ -295,6 +295,33 @@ Everything else comes back from this repo, GitHub, and OneDrive. Before reinstal
 
 5. Set your Git email (see [Git email](#git-email)), import [Zen](#set-up-on-windows), and restore [PowerToys](#powertoys).
 
+### Asyar and Tailscale (Windows)
+
+Both come back with the `winget import` in step 3 above. To install them alone:
+
+```powershell
+winget install Xoshbin.Asyar Tailscale.Tailscale
+```
+
+- **[Asyar](#asyar):** the launcher, same as on the Mac. Its settings stay in the app and aren't in this repo.
+- **Tailscale:** private network between this PC and the MacBook. Sign in with the same account on both, then reach the Mac at its Tailscale name or `100.x.y.z` address, for example with a VNC client and the Mac's Screen Sharing.
+
+### Herdr (Windows)
+
+The [Herdr](https://herdr.dev) desktop app (not the TUI) installs per user, with no admin. It pulls in herdr-core (`hc`) if it isn't there yet. It isn't in winget, so it isn't in `winget.json`:
+
+```powershell
+powershell -c "irm https://releases.herdr.dev/app/install.ps1 | iex"
+```
+
+To see and control the MacBook's Claude sessions from this PC, over Tailscale and SSH:
+
+1. Mac: turn on **System Settings → General → Sharing → Remote Login**, and sign in to Tailscale on both computers.
+2. Mac: add this PC's public key (`~/.ssh/id_ed25519.pub`) to `~/.ssh/authorized_keys`.
+3. PC: `hc machine add <macusername>@<mac-tailscale-ip-or-name>`. Its terminals then show in the app's sidebar. `hc ls` lists them and `hc attach <address>` opens one.
+
+The Herdr TUI and the app don't share agents, so only sessions started in the app or with `hc` on the Mac show up. The app settings in `shared/home/.config/herdr-app/` aren't linked on Windows yet.
+
 ### What the install script does
 
 | Config | How it's set up |

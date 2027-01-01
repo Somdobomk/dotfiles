@@ -135,6 +135,12 @@
         },
         {
           "PackageIdentifier": "Canva.Affinity"
+        },
+        {
+          "PackageIdentifier": "Tailscale.Tailscale"
+        },
+        {
+          "PackageIdentifier": "Xoshbin.Asyar"
         }
       ],
       "SourceDetails": {
