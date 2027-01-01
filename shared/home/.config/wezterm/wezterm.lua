@@ -131,4 +131,10 @@ config.keys = {
 	},
 }
 
+-- Windows: Ctrl+V pastes, like other Windows apps (WezTerm's default is
+-- Ctrl+Shift+V, and plain Ctrl+V would go to the shell, which doesn't paste)
+if is_windows then
+	table.insert(config.keys, { key = "v", mods = "CTRL", action = act.PasteFrom("Clipboard") })
+end
+
 return config
