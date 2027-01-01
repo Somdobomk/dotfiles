@@ -77,6 +77,9 @@
           "PackageIdentifier": "BurntSushi.ripgrep.MSVC"
         },
         {
+          "PackageIdentifier": "jqlang.jq"
+        },
+        {
           "PackageIdentifier": "Discord.Discord"
         },
         {

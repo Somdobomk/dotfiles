@@ -258,26 +258,29 @@ if ((Test-Path $CoreDest) -and (Get-FileHash $CoreDest).Hash -eq (Get-FileHash $
 
 # Claude Code ----------------------------------------------------------------
 
-# Only the shared setup: subagents, settings (plugins, hooks, theme) and the ADHD-mode
-# switch. Never the rest of ~/.claude: it holds sign-in, history and transcripts.
-# agents\ is a junction, so new agents from the Mac show up after a pull. The two files
-# are copies (a file can't be a junction): rerun this script after they change.
+# Only the shared setup: subagents, settings (plugins, hooks, theme), the ADHD-mode
+# switch and the status line. Never the rest of ~/.claude: it holds sign-in, history and
+# transcripts. agents\ is a junction, so new agents from the Mac show up after a pull. The
+# files are copies (a file can't be a junction): rerun this script after they change.
 $RepoClaude = Join-Path $Dotfiles 'shared\home\.claude'
 $ClaudeDir = Join-Path $HOME '.claude'
 New-Item -ItemType Directory -Path $ClaudeDir -Force | Out-Null
 Link-Folder 'Claude Code agents' (Join-Path $ClaudeDir 'agents') (Join-Path $RepoClaude 'agents')
 Write-Host "Claude Code: $ClaudeDir"
 # settings.json names the token-saving-mods plugin folder by its Mac path (iCloud Drive's
-# Downloads). The copy here points at the same folder in iCloud for Windows instead.
+# Downloads). iCloud for Windows doesn't sync that folder, so the copy here points at a local
+# copy in ~\token-saving-mods instead. To refresh it from the Mac over Tailscale:
+#   scp -r "david@<mac>:Library/Mobile\ Documents/com~apple~CloudDocs/Downloads/token-saving-mods/." ~\token-saving-mods\
 $MacMods = '/Users/david/Library/Mobile Documents/com~apple~CloudDocs/Downloads/token-saving-mods'
-$WinMods = Join-Path $HOME 'iCloudDrive\Downloads\token-saving-mods'
-foreach ($File in 'settings.json', '.i-have-adhd-always') {
+$WinMods = Join-Path $HOME 'token-saving-mods'
+# statusline-command.sh needs jq (jqlang.jq in winget.json).
+foreach ($File in 'settings.json', '.i-have-adhd-always', 'statusline-command.sh') {
   $Dest = Join-Path $ClaudeDir $File
   $Src = Join-Path $RepoClaude $File
   $Text = [IO.File]::ReadAllText($Src)
   if ($File -eq 'settings.json') {
     $Text = $Text.Replace($MacMods, $WinMods.Replace('\', '\\'))
-    if (-not (Test-Path $WinMods)) { Write-Host "  token-saving-mods not found at $WinMods (is iCloud Drive syncing Downloads?)" -ForegroundColor Yellow }
+    if (-not (Test-Path $WinMods)) { Write-Host "  token-saving-mods not found at $WinMods (copy it from the Mac, see above)" -ForegroundColor Yellow }
     # Keep this PC's own top-level settings that the repo file doesn't have (for example
     # permissions, remoteControlAtStartup, effortLevel), so copying doesn't wipe them.
     if (Test-Path $Dest) {
@@ -302,7 +305,7 @@ foreach ($File in 'settings.json', '.i-have-adhd-always') {
   }
   [IO.File]::WriteAllText($Dest, $Text)
 }
-Write-Host '  copied settings.json (plugin folder set for Windows) and the ADHD-mode switch'
+Write-Host '  copied settings.json (plugin folder set for Windows), the ADHD-mode switch and the status line'
 
 # Tools ----------------------------------------------------------------------
 
