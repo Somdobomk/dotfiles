@@ -26,7 +26,7 @@
 #   in ~\.config\git\local (gitignored), taken from ~\.gitconfig if it has one;
 #   ~\.gitconfig is then moved aside, since it would override the shared config.
 # - Herdr: settings.json and the Gruvbox theme are copied into ~\.config\herdr-app (not
-#   keys.json, which is Mac-only); herdr-core's config.toml into ~\.config\herdr-core.
+#   keys.json, which is Mac-only); herdr-core's config.toml into %APPDATA%\herdr-core.
 # - Television: shared\home\.config\television is copied into tv's config folder,
 #   next to the channels `tv update-channels` downloads.
 # Anything replaced is first renamed to <name>.bak-<date>.
@@ -225,7 +225,7 @@ Write-Host '  copied rules'
 # The Herdr app keeps its files in ~\.config\herdr-app, beside state of its own, so only
 # settings.json and the theme are copied (files can't be junctions; rerun this script after
 # they change). keys.json is not copied: the Mac's uses cmd-, which Windows has no key for.
-# herdr-core (the terminals behind the app) reads ~\.config\herdr-core\config.toml; its
+# herdr-core (the terminals behind the app) reads %APPDATA%\herdr-core\config.toml on Windows; its
 # shell = ["nu"] needs Nushell on PATH.
 $RepoHerdr = Join-Path $Dotfiles 'shared\home\.config\herdr-app'
 $HerdrDir = Join-Path $HOME '.config\herdr-app'
@@ -244,7 +244,7 @@ if (Test-Path $HerdrDir) {
   Write-Host '  not installed (open the Herdr app once), skipped'
 }
 $RepoCore = Join-Path $Dotfiles 'shared\home\.config\herdr-core\config.toml'
-$CoreDir = Join-Path $HOME '.config\herdr-core'
+$CoreDir = Join-Path $env:APPDATA 'herdr-core'
 $CoreDest = Join-Path $CoreDir 'config.toml'
 Write-Host "herdr-core: $CoreDest"
 New-Item -ItemType Directory -Path $CoreDir -Force | Out-Null

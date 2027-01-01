@@ -36,7 +36,7 @@ Both `home/` folders are linked into place with [GNU Stow](#gnu-stow).
 | [`shared/home/.config/rex/`](shared/home/.config/rex/)                   | [Rex](https://www.superlogical.com/rex) multiplexer config (`init.lua`) and the Gruvbox theme file to import in Rex Settings > Themes | `~/.config/rex` (`%AppData%\rex` on Windows) |
 | [`shared/home/.config/television/`](shared/home/.config/television/)     | [Television](https://github.com/alexpasmantier/television) fuzzy finder config, Gruvbox theme, and zoxide channel | `~/.config/television` |
 | [`shared/home/.config/herdr-app/`](shared/home/.config/herdr-app/)       | [Herdr](https://herdr.dev) desktop app settings (font, zoom, theme), keyboard shortcuts (`keys.json`) and the Gruvbox Dark Hard theme. Only these three files are linked; the rest of the folder is the app's own | `~/.config/herdr-app/settings.json`, `keys.json`, `themes/gruvbox-dark-hard.json` (Windows: `install.ps1` copies `settings.json` and the theme, not `keys.json`) |
-| [`shared/home/.config/herdr-core/`](shared/home/.config/herdr-core/)     | [herdr-core](https://github.com/herdrdev/herdr-core) (the terminals behind Herdr): new terminals start Nushell instead of the login shell | `~/.config/herdr-core/config.toml` (Windows: copied by `install.ps1`) |
+| [`shared/home/.config/herdr-core/`](shared/home/.config/herdr-core/)     | [herdr-core](https://github.com/herdrdev/herdr-core) (the terminals behind Herdr): new terminals start Nushell instead of the login shell | `~/.config/herdr-core/config.toml` (Windows: `%APPDATA%\herdr-core\config.toml`, copied by `install.ps1`) |
 | [`macos/install.sh`](macos/install.sh)                                 | macOS setup script ([details](#quick-start-macos))                           | —                         |
 | [`macos/Brewfile`](macos/Brewfile)                                     | Homebrew tools, apps (including [Asyar](#asyar)), and fonts, for `brew bundle` | —                         |
 | [`macos/defaults.sh`](macos/defaults.sh)                   | macOS settings: key repeat, Finder, Dock ([details](#macos-settings))        | —                         |
@@ -320,7 +320,7 @@ To see and control the MacBook's Claude sessions from this PC, over Tailscale an
 2. Mac: add this PC's public key (`~/.ssh/id_ed25519.pub`) to `~/.ssh/authorized_keys`.
 3. PC: `hc machine add <macusername>@<mac-tailscale-ip-or-name>`. Its terminals then show in the app's sidebar. `hc ls` lists them and `hc attach <address>` opens one.
 
-The Herdr TUI and the app don't share agents, so only sessions started in the app or with `hc` on the Mac show up. `windows\install.ps1` copies `settings.json` and the Gruvbox theme from `shared/home/.config/herdr-app/` into `~\.config\herdr-app`. Files can't be junctions, so rerun it after they change. It also copies herdr-core's `config.toml` to `~\.config\herdr-core` (new terminals start Nushell). It skips `keys.json`: the Mac's shortcuts use `cmd-`, which Windows has no key for.
+The Herdr TUI and the app don't share agents, so only sessions started in the app or with `hc` on the Mac show up. `windows\install.ps1` copies `settings.json` and the Gruvbox theme from `shared/home/.config/herdr-app/` into `~\.config\herdr-app`. Files can't be junctions, so rerun it after they change. It also copies herdr-core's `config.toml` to `%APPDATA%\herdr-core` (new terminals start Nushell; restart it with `hc server restart`). It skips `keys.json`: the Mac's shortcuts use `cmd-`, which Windows has no key for.
 
 ### What the install script does
 
