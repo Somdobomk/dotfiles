@@ -12,6 +12,10 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline-command.sh"
+  },
   "enabledPlugins": {
     "i-have-adhd@i-have-adhd": true,
     "small-business@synced": false,
@@ -30,7 +34,9 @@
     "research-router@token-saving-mods": true,
     "efficient-browser-use@token-saving-mods": true,
     "mods@token-saving-mods": true,
-    "savings-proof@token-saving-mods": true
+    "savings-proof@token-saving-mods": true,
+    "caveman@caveman": true,
+    "shopify-ai-toolkit@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "i-have-adhd": {
@@ -44,19 +50,21 @@
         "source": "directory",
         "path": "/Users/david/Library/Mobile Documents/com~apple~CloudDocs/Downloads/token-saving-mods"
       }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
     }
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     }
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "sh ~/.claude/statusline-command.sh"
   },
   "theme": "dark-ansi",
   "preferredNotifChannel": "auto",
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
