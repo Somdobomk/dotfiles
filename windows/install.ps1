@@ -25,6 +25,8 @@
 # - Git: ~\.config\git becomes a junction to shared\home\.config\git. The email goes
 #   in ~\.config\git\local (gitignored), taken from ~\.gitconfig if it has one;
 #   ~\.gitconfig is then moved aside, since it would override the shared config.
+# - Herdr: settings.json and the Gruvbox theme are copied into ~\.config\herdr-app (not
+#   keys.json, which is Mac-only); herdr-core's config.toml into ~\.config\herdr-core.
 # - Television: shared\home\.config\television is copied into tv's config folder,
 #   next to the channels `tv update-channels` downloads.
 # Anything replaced is first renamed to <name>.bak-<date>.
@@ -217,6 +219,42 @@ if ((Test-Path "$CodexDir\AGENTS.md") -and (Get-FileHash "$CodexDir\AGENTS.md").
 }
 Copy-Item $RepoCodex $CodexDir -Force
 Write-Host '  copied rules'
+
+# Herdr ----------------------------------------------------------------------
+
+# The Herdr app keeps its files in ~\.config\herdr-app, beside state of its own, so only
+# settings.json and the theme are copied (files can't be junctions; rerun this script after
+# they change). keys.json is not copied: the Mac's uses cmd-, which Windows has no key for.
+# herdr-core (the terminals behind the app) reads ~\.config\herdr-core\config.toml; its
+# shell = ["nu"] needs Nushell on PATH.
+$RepoHerdr = Join-Path $Dotfiles 'shared\home\.config\herdr-app'
+$HerdrDir = Join-Path $HOME '.config\herdr-app'
+Write-Host "Herdr: $HerdrDir"
+if (Test-Path $HerdrDir) {
+  New-Item -ItemType Directory -Path "$HerdrDir\themes" -Force | Out-Null
+  foreach ($Rel in 'settings.json', 'themes\gruvbox-dark-hard.json') {
+    $Src = Join-Path $RepoHerdr $Rel
+    $Dest = Join-Path $HerdrDir $Rel
+    if ((Test-Path $Dest) -and (Get-FileHash $Dest).Hash -eq (Get-FileHash $Src).Hash) { Write-Host "  $Rel already matches"; continue }
+    if (Test-Path $Dest) { Copy-Item $Dest "$Dest.bak-$Stamp"; Write-Host "  backed up $Rel to $Rel.bak-$Stamp" }
+    Copy-Item $Src $Dest -Force
+    Write-Host "  copied $Rel"
+  }
+} else {
+  Write-Host '  not installed (open the Herdr app once), skipped'
+}
+$RepoCore = Join-Path $Dotfiles 'shared\home\.config\herdr-core\config.toml'
+$CoreDir = Join-Path $HOME '.config\herdr-core'
+$CoreDest = Join-Path $CoreDir 'config.toml'
+Write-Host "herdr-core: $CoreDest"
+New-Item -ItemType Directory -Path $CoreDir -Force | Out-Null
+if ((Test-Path $CoreDest) -and (Get-FileHash $CoreDest).Hash -eq (Get-FileHash $RepoCore).Hash) {
+  Write-Host '  already matches'
+} else {
+  if (Test-Path $CoreDest) { Copy-Item $CoreDest "$CoreDest.bak-$Stamp"; Write-Host '  backed up config.toml' }
+  Copy-Item $RepoCore $CoreDest -Force
+  Write-Host '  copied config.toml'
+}
 
 # Claude Code ----------------------------------------------------------------
 
