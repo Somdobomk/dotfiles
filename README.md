@@ -213,6 +213,19 @@ brew install --cask asyar
 
 Asyar has no config in this repo; its settings stay in the app. Its AI extension builder ("Build Extension with AI") needs an Anthropic API key in Settings → AI and the `claude` binary installed.
 
+### Moving Asyar settings between the Mac and Windows
+
+Asyar keeps its data in `~/Library/Application Support/org.asyar` on the Mac and `%APPDATA%\org.asyar` on Windows. Don't copy the folder over as-is. The two apps name things differently, so merge the parts that carry over by hand, with Asyar closed and the target folder backed up first:
+
+| Mac | Windows | What to do |
+| --- | --- | --- |
+| `settings.dat` | `settings.dat` | Copy the values over. Keep the Windows launcher hotkey (Alt+Space, since Win+Space switches keyboard language), the tray icon (Windows has no Dock) and the Windows theme |
+| Extension ids `org.asyar.notes`, `org.asyar.clipboard-history` and so on | `notes`, `clipboard-history` and so on | Drop the `org.asyar.` prefix in `settings.extensions.enabled` |
+| Window hotkeys in the `shortcuts` table of `asyar_data.db`, for the `org.asyar.window-layouts` extension | The built-in `window-management` feature | Change `cmd_org.asyar.window-layouts_<name>` to `cmd_window-management_<name>` |
+| Shift+Cmd hotkeys (`Shift+Super+…`) | `Ctrl+Alt+…` | Shift+Win clashes with Windows' own window keys, such as Shift+Win+Left |
+
+Leave out clipboard history, search history, the app list, usage stats and saved logins (`auth.dat`, `browser-bridge-tokens.enc`). They hold data for one computer only.
+
 ## GNU Stow
 
 [GNU Stow](https://www.gnu.org/software/stow/) creates the symlinks. Each of [`shared/home/`](shared/home/) (both systems) and [`macos/home/`](macos/home/) (macOS only) has the same paths it would have in `$HOME`: `shared/home/.config/nvim` becomes `~/.config/nvim`, and `macos/home/.zshenv` becomes `~/.zshenv`. Run every command from `~/GitHub/dotfiles`:
@@ -303,7 +316,7 @@ Both come back with the `winget import` in step 3 above. To install them alone:
 winget install Xoshbin.Asyar Tailscale.Tailscale
 ```
 
-- **[Asyar](#asyar):** the launcher, same as on the Mac. Its settings stay in the app and aren't in this repo.
+- **[Asyar](#asyar):** the launcher, same as on the Mac. Its settings stay in the app and aren't in this repo. To bring the Mac's settings over, see [Moving Asyar settings](#moving-asyar-settings-between-the-mac-and-windows).
 - **Tailscale:** private network between this PC and the MacBook. Sign in with the same account on both, then reach the Mac at its Tailscale name or `100.x.y.z` address, for example with a VNC client and the Mac's Screen Sharing.
 
 ### Herdr (Windows)
