@@ -278,6 +278,23 @@ foreach ($File in 'settings.json', '.i-have-adhd-always') {
   if ($File -eq 'settings.json') {
     $Text = $Text.Replace($MacMods, $WinMods.Replace('\', '\\'))
     if (-not (Test-Path $WinMods)) { Write-Host "  token-saving-mods not found at $WinMods (is iCloud Drive syncing Downloads?)" -ForegroundColor Yellow }
+    # Keep this PC's own top-level settings that the repo file doesn't have (for example
+    # permissions, remoteControlAtStartup, effortLevel), so copying doesn't wipe them.
+    if (Test-Path $Dest) {
+      $Local = [IO.File]::ReadAllText($Dest) | ConvertFrom-Json
+      $Merged = $Text | ConvertFrom-Json
+      $Kept = @()
+      foreach ($Prop in $Local.PSObject.Properties) {
+        if (-not $Merged.PSObject.Properties[$Prop.Name]) {
+          $Merged | Add-Member -NotePropertyName $Prop.Name -NotePropertyValue $Prop.Value
+          $Kept += $Prop.Name
+        }
+      }
+      if ($Kept) {
+        $Text = $Merged | ConvertTo-Json -Depth 20
+        Write-Host "  kept this PC's own settings: $($Kept -join ', ')"
+      }
+    }
   }
   if ((Test-Path $Dest) -and [IO.File]::ReadAllText($Dest) -ne $Text) {
     Copy-Item $Dest "$Dest.bak-$Stamp"

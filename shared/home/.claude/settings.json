@@ -36,7 +36,24 @@
     "mods@token-saving-mods": true,
     "savings-proof@token-saving-mods": true,
     "caveman@caveman": true,
-    "shopify-ai-toolkit@claude-plugins-official": true
+    "shopify-ai-toolkit@claude-plugins-official": true,
+    "cowork-plugin-management@synced": false,
+    "design@synced": false,
+    "engineering@synced": false,
+    "pdf-viewer@synced": false,
+    "skins@hellosverre-mods": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "context7@anthropic-plugin-directory": true,
+    "skill-creator@anthropic-plugin-directory": true,
+    "code-simplifier@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": true,
+    "github@anthropic-plugin-directory": true,
+    "vercel@anthropic-plugin-directory": true,
+    "supabase@anthropic-plugin-directory": true,
+    "stripe@anthropic-plugin-directory": true,
+    "claude-security@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "i-have-adhd": {
@@ -55,6 +72,30 @@
       "source": {
         "source": "github",
         "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "claude-code-filetree": {
+      "source": {
+        "source": "github",
+        "repo": "data-goblin/claude-code-filetree"
+      }
+    },
+    "claude-kit": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/johnnyvizz/claude-kit.git"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/anthropics/claude-plugins-official.git"
+      }
+    },
+    "hellosverre-mods": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/hellosverre/claude-skins.git"
       }
     }
   },
